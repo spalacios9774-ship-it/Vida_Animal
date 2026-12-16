@@ -2,23 +2,33 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <!-- Requisito obligatorio: metaetiqueta viewport para el diseño adaptable -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Vida Animal: sistema de control de rescate y adopción animal.">
   <title>Vida Animal | Panel principal</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="stylesheet" href="estilos.css">
+  <!-- Hoja de estilos única: UI Kit + layout responsivo -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="huella" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="43" rx="15" ry="11" fill="currentColor"/>
+      <circle cx="13" cy="30" r="6.5" fill="currentColor"/>
+      <circle cx="25" cy="17" r="6.5" fill="currentColor"/>
+      <circle cx="39" cy="17" r="6.5" fill="currentColor"/>
+      <circle cx="51" cy="30" r="6.5" fill="currentColor"/>
+    </symbol>
+  </svg>
+
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header class="encabezado">
     <div class="contenedor encabezado__interior">
       <a class="marca" href="index.html">
-        <img src="logo.svg" alt="Logotipo de Vida Animal" width="46" height="46">
-        <span>Vida Animal <small>Rescate y adopción</small></span>
+        Vida Animal <small>Rescate y adopción</small>
       </a>
       <nav aria-label="Menú principal">
-        <ul>
+        <ul class="menu">
           <li><a href="index.html" aria-current="page">Inicio</a></li>
           <li><a href="reportar.html">Reportar animal</a></li>
           <li><a href="rescates.html">Rescates</a></li>
@@ -29,74 +39,86 @@
 
   <main id="contenido">
 
-    <section class="hero" aria-labelledby="titulo-bienvenida">
-      <div class="contenedor hero__interior">
-        <div class="hero__texto">
-          <p class="etiqueta">Bienvenido al panel del refugio</p>
+    <section class="portada" aria-labelledby="titulo-bienvenida">
+      <div class="contenedor va-hero">
+        <div class="va-hero__texto">
+          <p class="portada__etiqueta">Bienvenido al panel del refugio</p>
           <h1 id="titulo-bienvenida">Cada vida merece una segunda oportunidad</h1>
           <p>Vida Animal reúne en un solo lugar el reporte, el seguimiento y la adopción de perros, gatos y fauna silvestre rescatados. Desde aquí puedes registrar un nuevo caso o revisar cómo avanza cada rescate.</p>
-          <p class="acciones">
-            <a class="boton" href="reportar.html">Reportar un animal</a>
-            <a class="boton boton--claro" href="rescates.html">Ver rescates registrados</a>
-          </p>
+          <div class="va-acciones">
+            <a class="btn btn--primario" href="reportar.html">Reportar un animal</a>
+            <a class="btn btn--secundario" href="rescates.html">Ver rescates registrados</a>
+          </div>
         </div>
-        <img class="hero__imagen" src="imagen1.jpg" alt="Un perro y un gato descansando juntos" width="640" height="460">
+        <aside class="va-hero__panel" aria-labelledby="titulo-hoy">
+          <h2 id="titulo-hoy">Estado del refugio hoy</h2>
+          <ul>
+            <li><span>Casos nuevos</span> <span class="badge badge--rescatado">3</span></li>
+            <li><span>En tratamiento</span> <span class="badge badge--tratamiento">5</span></li>
+            <li><span>Listos para adopción</span> <span class="badge badge--adopcion">4</span></li>
+            <li><span>Urgencia alta</span> <span class="badge badge--alta">2</span></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
     <section class="bloque" aria-labelledby="titulo-resumen">
       <div class="contenedor">
         <h2 id="titulo-resumen">Resumen del refugio</h2>
-        <p class="bajada">Cifras de referencia del prototipo.</p>
-        <div class="cuadricula cuadricula--4">
-          <article class="indicador">
-            <p class="indicador__numero">128</p>
-            <h3>Casos atendidos</h3>
-          </article>
-          <article class="indicador">
-            <p class="indicador__numero">24</p>
-            <h3>En tratamiento</h3>
-          </article>
-          <article class="indicador">
-            <p class="indicador__numero">17</p>
-            <h3>Disponibles para adopción</h3>
-          </article>
-          <article class="indicador">
-            <p class="indicador__numero">87</p>
-            <h3>Adopciones concretadas</h3>
-          </article>
+        <p>Cifras de referencia para el prototipo.</p>
+        <div class="va-stats">
+          <article class="va-stat"><span class="va-stat__num">12</span><span class="va-stat__txt">Casos activos</span></article>
+          <article class="va-stat"><span class="va-stat__num">5</span><span class="va-stat__txt">En tratamiento</span></article>
+          <article class="va-stat"><span class="va-stat__num">4</span><span class="va-stat__txt">En adopción</span></article>
+          <article class="va-stat"><span class="va-stat__num">27</span><span class="va-stat__txt">Adoptados en 2026</span></article>
         </div>
       </div>
     </section>
 
-    <section class="bloque bloque--tenue" aria-labelledby="titulo-recientes">
+    <section class="bloque" aria-labelledby="titulo-recientes">
       <div class="contenedor">
         <h2 id="titulo-recientes">Casos recientes</h2>
-        <p class="bajada">Los últimos animales ingresados al refugio.</p>
-        <div class="cuadricula cuadricula--3">
+        <div class="rejilla">
           <article class="tarjeta">
-            <img src="imagen2.jpg" alt="Perro mestizo recostado" width="400" height="260">
+            <div class="tarjeta__imagen" aria-hidden="true"><svg><use href="#huella"/></svg></div>
             <div class="tarjeta__cuerpo">
-              <h3>Luna, perra mestiza</h3>
-              <p>Rescatada con una herida en la pata trasera. Recibe curaciones diarias.</p>
-              <p><span class="estado estado--tratamiento">En tratamiento</span></p>
+              <h3 class="tarjeta__titulo">Luna</h3>
+              <span class="badge badge--tratamiento">En tratamiento</span>
+              <dl class="tarjeta__datos">
+                <dt>Especie</dt><dd>Perra mestiza</dd>
+                <dt>Ingreso</dt><dd>2 oct 2026</dd>
+                <dt>Encargado</dt><dd>Dra. María Párraga</dd>
+              </dl>
             </div>
+            <div class="tarjeta__pie"><span class="badge badge--alta">Urgencia alta</span><a class="btn btn--primario btn--sm" href="rescates.html">Ver caso</a></div>
           </article>
+
           <article class="tarjeta">
-            <img src="imagen3.jpg" alt="Gato atigrado mirando a la cámara" width="400" height="260">
+            <div class="tarjeta__imagen" aria-hidden="true"><svg><use href="#huella"/></svg></div>
             <div class="tarjeta__cuerpo">
-              <h3>Michi, gato atigrado</h3>
-              <p>Encontrado en una zona de construcción. Se encuentra estable y alimentándose.</p>
-              <p><span class="estado estado--rescatado">Rescatado</span></p>
+              <h3 class="tarjeta__titulo">Michi</h3>
+              <span class="badge badge--rescatado">Rescatado</span>
+              <dl class="tarjeta__datos">
+                <dt>Especie</dt><dd>Gato atigrado</dd>
+                <dt>Ingreso</dt><dd>9 oct 2026</dd>
+                <dt>Encargado</dt><dd>Luis Vera</dd>
+              </dl>
             </div>
+            <div class="tarjeta__pie"><span class="badge badge--media">Urgencia media</span><a class="btn btn--primario btn--sm" href="rescates.html">Ver caso</a></div>
           </article>
+
           <article class="tarjeta">
-            <img src="imagen4.jpg" alt="Iguana descansando sobre una rama" width="400" height="260">
+            <div class="tarjeta__imagen" aria-hidden="true"><svg><use href="#huella"/></svg></div>
             <div class="tarjeta__cuerpo">
-              <h3>Iguana juvenil</h3>
-              <p>Reubicada tras ser hallada en un patio. Será liberada en su hábitat natural.</p>
-              <p><span class="estado estado--reportado">Reportado</span></p>
+              <h3 class="tarjeta__titulo">Iguana juvenil</h3>
+              <span class="badge badge--rescatado">Rescatado</span>
+              <dl class="tarjeta__datos">
+                <dt>Especie</dt><dd>Fauna silvestre</dd>
+                <dt>Ingreso</dt><dd>12 oct 2026</dd>
+                <dt>Encargado</dt><dd>Ana Cedeño</dd>
+              </dl>
             </div>
+            <div class="tarjeta__pie"><span class="badge badge--baja">Urgencia baja</span><a class="btn btn--primario btn--sm" href="rescates.html">Ver caso</a></div>
           </article>
         </div>
       </div>
@@ -104,38 +126,44 @@
 
     <section class="bloque" aria-labelledby="titulo-proceso">
       <div class="contenedor">
-        <h2 id="titulo-proceso">Etapas del proceso de rescate</h2>
-        <ol class="pasos">
-          <li><h3>Reporte</h3><p>Un ciudadano informa sobre un animal en riesgo.</p></li>
-          <li><h3>Rescate</h3><p>Un voluntario acude al lugar y traslada al animal.</p></li>
-          <li><h3>Atención veterinaria</h3><p>Se evalúa su salud y se registra el tratamiento.</p></li>
-          <li><h3>Adopción</h3><p>Se revisa la solicitud y se entrega al nuevo hogar.</p></li>
+        <h2 id="titulo-proceso">Cómo funciona el rescate</h2>
+        <ol class="va-pasos">
+          <li class="va-paso"><h3>Reportar</h3><p>Se registra el animal con su ubicación y nivel de urgencia.</p></li>
+          <li class="va-paso"><h3>Rescatar</h3><p>Un encargado o voluntario va al lugar y lo traslada al refugio.</p></li>
+          <li class="va-paso"><h3>Atender</h3><p>Recibe valoración médica y los cuidados necesarios.</p></li>
+          <li class="va-paso"><h3>Adoptar</h3><p>Se publica para adopción y se acompaña a la nueva familia.</p></li>
         </ol>
       </div>
     </section>
+
   </main>
 
   <footer class="pie">
-    <div class="contenedor pie__interior">
-      <section aria-labelledby="pie-contacto">
-        <h2 id="pie-contacto">Contacto</h2>
-        <address>
-          Refugio Vida Animal<br>
-          Guayaquil, Ecuador<br>
-          <a href="mailto:contacto@vidaanimal.example">contacto@vidaanimal.example</a><br>
-          Teléfono: 04 000 0000
-        </address>
-      </section>
-      <nav aria-label="Menú del pie de página">
-        <h2>Navegación</h2>
-        <ul>
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="reportar.html">Reportar animal</a></li>
-          <li><a href="rescates.html">Rescates</a></li>
-        </ul>
-      </nav>
+    <div class="contenedor">
+      <div class="va-pie-grid">
+        <div>
+          <h2>Vida Animal</h2>
+          <address>
+            <p>Sistema de control de rescate y adopción animal.</p>
+            <p>Manta, Manabí · Ecuador</p>
+            <p><a href="mailto:contacto@vidaanimal.example">contacto@vidaanimal.example</a></p>
+          </address>
+        </div>
+        <nav aria-label="Enlaces del pie">
+          <h2>Navegación</h2>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="reportar.html">Reportar animal</a></li>
+            <li><a href="rescates.html">Rescates</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Horario</h2>
+          <p>Lunes a sábado<br>08:00 – 18:00</p>
+        </div>
+      </div>
+      <p class="va-copy">© 2026 Vida Animal. Desarrollo de Sistemas Informáticos, UTM.</p>
     </div>
-    <p class="derechos">&copy; 2026 Vida Animal. Prototipo académico &ndash; Universidad Técnica de Manabí.</p>
   </footer>
 </body>
 </html>
