@@ -2,23 +2,33 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <!-- Requisito obligatorio: metaetiqueta viewport para el diseño adaptable -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Listado organizado de los casos de rescate registrados en el refugio.">
   <title>Vida Animal | Rescates</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="stylesheet" href="estilos.css">
+  <!-- Hoja de estilos única: UI Kit + layout responsivo -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="huella" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="43" rx="15" ry="11" fill="currentColor"/>
+      <circle cx="13" cy="30" r="6.5" fill="currentColor"/>
+      <circle cx="25" cy="17" r="6.5" fill="currentColor"/>
+      <circle cx="39" cy="17" r="6.5" fill="currentColor"/>
+      <circle cx="51" cy="30" r="6.5" fill="currentColor"/>
+    </symbol>
+  </svg>
+
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header class="encabezado">
     <div class="contenedor encabezado__interior">
       <a class="marca" href="index.html">
-        <img src="logo.svg" alt="Logotipo de Vida Animal" width="46" height="46">
-        <span>Vida Animal <small>Rescate y adopción</small></span>
+        Vida Animal <small>Rescate y adopción</small>
       </a>
       <nav aria-label="Menú principal">
-        <ul>
+        <ul class="menu">
           <li><a href="index.html">Inicio</a></li>
           <li><a href="reportar.html">Reportar animal</a></li>
           <li><a href="rescates.html" aria-current="page">Rescates</a></li>
@@ -28,99 +38,108 @@
   </header>
 
   <main id="contenido">
-
-    <section class="bloque" aria-labelledby="titulo-rescates">
+    <section class="portada" aria-labelledby="titulo-rescates">
       <div class="contenedor">
-        <p class="etiqueta etiqueta--oscura">Seguimiento de casos</p>
+        <p class="portada__etiqueta">Seguimiento de casos</p>
         <h1 id="titulo-rescates">Rescates registrados</h1>
-        <p class="bajada">Consulta los casos del refugio con su urgencia, estado y responsable asignado.</p>
+        <p>Consulta los casos del refugio con su urgencia, estado y responsable asignado.</p>
+      </div>
+    </section>
 
-        <div class="tabla-contenedor">
-          <table>
+    <section class="bloque" aria-labelledby="titulo-filtros">
+      <div class="contenedor">
+        <h2 id="titulo-filtros" class="solo-lector">Filtrar casos</h2>
+        <form class="panel va-filtros" action="#" onsubmit="return false">
+          <div class="campo"><label class="campo__etiqueta" for="f-especie">Especie</label>
+            <select class="control" id="f-especie"><option>Todas</option><option>Perros</option><option>Gatos</option><option>Fauna silvestre</option></select></div>
+          <div class="campo"><label class="campo__etiqueta" for="f-estado">Estado</label>
+            <select class="control" id="f-estado"><option>Todos</option><option>Rescatado</option><option>En tratamiento</option><option>En adopción</option><option>Adoptado</option></select></div>
+          <div class="campo"><label class="campo__etiqueta" for="f-encargado">Encargado</label>
+            <input class="control" type="text" id="f-encargado" placeholder="Nombre del encargado"></div>
+          <button type="submit" class="btn btn--primario">Filtrar casos</button>
+        </form>
+
+        <div class="va-tabla-wrap">
+          <table class="va-tabla">
             <caption>Casos de rescate y adopción</caption>
             <thead>
               <tr>
-                <th scope="col">N.º caso</th>
-                <th scope="col">Animal</th>
-                <th scope="col">Especie</th>
-                <th scope="col">Urgencia</th>
-                <th scope="col">Estado</th>
-                <th scope="col">Encargado</th>
-                <th scope="col">Ingreso</th>
+                <th scope="col">N.º caso</th><th scope="col">Animal</th><th scope="col">Especie</th><th scope="col">Urgencia</th>
+                <th scope="col">Estado</th><th scope="col">Encargado</th><th scope="col">Ingreso</th>
               </tr>
             </thead>
             <tbody>
             <tr>
-              <th scope="row">VA-001</th>
-              <td>Luna, perra mestiza</td>
-              <td>Perros</td>
-              <td><span class="urgencia urgencia--alta">Alta</span></td>
-              <td><span class="estado estado--tratamiento">En tratamiento</span></td>
-              <td>Dra. María Párraga</td>
-              <td>2 oct 2026</td>
+              <th scope="row" data-label="N.º caso">VA-001</th>
+              <td data-label="Animal">Luna, perra mestiza</td>
+              <td data-label="Especie">Perros</td>
+              <td data-label="Urgencia"><span class="badge badge--alta">Alta</span></td>
+              <td data-label="Estado"><span class="badge badge--tratamiento">En tratamiento</span></td>
+              <td data-label="Encargado">Dra. María Párraga</td>
+              <td data-label="Ingreso">2 oct 2026</td>
             </tr>
             <tr>
-              <th scope="row">VA-002</th>
-              <td>Michi, gato atigrado</td>
-              <td>Gatos</td>
-              <td><span class="urgencia urgencia--media">Media</span></td>
-              <td><span class="estado estado--rescatado">Rescatado</span></td>
-              <td>Luis Vera (voluntario)</td>
-              <td>9 oct 2026</td>
+              <th scope="row" data-label="N.º caso">VA-002</th>
+              <td data-label="Animal">Michi, gato atigrado</td>
+              <td data-label="Especie">Gatos</td>
+              <td data-label="Urgencia"><span class="badge badge--media">Media</span></td>
+              <td data-label="Estado"><span class="badge badge--rescatado">Rescatado</span></td>
+              <td data-label="Encargado">Luis Vera (voluntario)</td>
+              <td data-label="Ingreso">9 oct 2026</td>
             </tr>
             <tr>
-              <th scope="row">VA-003</th>
-              <td>Iguana juvenil</td>
-              <td>Fauna silvestre</td>
-              <td><span class="urgencia urgencia--baja">Baja</span></td>
-              <td><span class="estado estado--reportado">Reportado</span></td>
-              <td>Ana Cedeño (voluntaria)</td>
-              <td>12 oct 2026</td>
+              <th scope="row" data-label="N.º caso">VA-003</th>
+              <td data-label="Animal">Iguana juvenil, fauna silvestre</td>
+              <td data-label="Especie">Fauna silvestre</td>
+              <td data-label="Urgencia"><span class="badge badge--baja">Baja</span></td>
+              <td data-label="Estado"><span class="badge badge--rescatado">Rescatado</span></td>
+              <td data-label="Encargado">Ana Cedeño (voluntaria)</td>
+              <td data-label="Ingreso">12 oct 2026</td>
             </tr>
             <tr>
-              <th scope="row">VA-004</th>
-              <td>Rocky, perro adulto</td>
-              <td>Perros</td>
-              <td><span class="urgencia urgencia--media">Media</span></td>
-              <td><span class="estado estado--adopcion">Disponible para adopción</span></td>
-              <td>Dr. Carlos Mera</td>
-              <td>15 oct 2026</td>
+              <th scope="row" data-label="N.º caso">VA-004</th>
+              <td data-label="Animal">Rocky, perro adulto</td>
+              <td data-label="Especie">Perros</td>
+              <td data-label="Urgencia"><span class="badge badge--media">Media</span></td>
+              <td data-label="Estado"><span class="badge badge--adopcion">En adopción</span></td>
+              <td data-label="Encargado">Dr. Carlos Mera</td>
+              <td data-label="Ingreso">15 oct 2026</td>
             </tr>
             <tr>
-              <th scope="row">VA-005</th>
-              <td>Nube, gata blanca</td>
-              <td>Gatos</td>
-              <td><span class="urgencia urgencia--baja">Baja</span></td>
-              <td><span class="estado estado--adopcion">Disponible para adopción</span></td>
-              <td>Dra. María Párraga</td>
-              <td>20 oct 2026</td>
+              <th scope="row" data-label="N.º caso">VA-005</th>
+              <td data-label="Animal">Nube, gata blanca</td>
+              <td data-label="Especie">Gatos</td>
+              <td data-label="Urgencia"><span class="badge badge--baja">Baja</span></td>
+              <td data-label="Estado"><span class="badge badge--adopcion">En adopción</span></td>
+              <td data-label="Encargado">Dra. María Párraga</td>
+              <td data-label="Ingreso">20 oct 2026</td>
             </tr>
             <tr>
-              <th scope="row">VA-006</th>
-              <td>Lechuza herida</td>
-              <td>Fauna silvestre</td>
-              <td><span class="urgencia urgencia--alta">Alta</span></td>
-              <td><span class="estado estado--tratamiento">En tratamiento</span></td>
-              <td>Dr. Carlos Mera</td>
-              <td>24 oct 2026</td>
+              <th scope="row" data-label="N.º caso">VA-006</th>
+              <td data-label="Animal">Coco, fauna silvestre</td>
+              <td data-label="Especie">Fauna silvestre</td>
+              <td data-label="Urgencia"><span class="badge badge--media">Media</span></td>
+              <td data-label="Estado"><span class="badge badge--tratamiento">En tratamiento</span></td>
+              <td data-label="Encargado">Ana Cedeño (voluntaria)</td>
+              <td data-label="Ingreso">27 oct 2026</td>
             </tr>
             <tr>
-              <th scope="row">VA-007</th>
-              <td>Canela, cachorra</td>
-              <td>Perros</td>
-              <td><span class="urgencia urgencia--alta">Alta</span></td>
-              <td><span class="estado estado--rescatado">Rescatado</span></td>
-              <td>Pedro Zambrano (voluntario)</td>
-              <td>30 oct 2026</td>
+              <th scope="row" data-label="N.º caso">VA-007</th>
+              <td data-label="Animal">Toby, perro cachorro</td>
+              <td data-label="Especie">Perros</td>
+              <td data-label="Urgencia"><span class="badge badge--baja">Baja</span></td>
+              <td data-label="Estado"><span class="badge badge--adoptado">Adoptado</span></td>
+              <td data-label="Encargado">Luis Vera (voluntario)</td>
+              <td data-label="Ingreso">3 nov 2026</td>
             </tr>
             <tr>
-              <th scope="row">VA-008</th>
-              <td>Tom, gato callejero</td>
-              <td>Gatos</td>
-              <td><span class="urgencia urgencia--media">Media</span></td>
-              <td><span class="estado estado--reportado">Reportado</span></td>
-              <td>Sin asignar</td>
-              <td>5 nov 2026</td>
+              <th scope="row" data-label="N.º caso">VA-008</th>
+              <td data-label="Animal">Pelusa, gata gris</td>
+              <td data-label="Especie">Gatos</td>
+              <td data-label="Urgencia"><span class="badge badge--alta">Alta</span></td>
+              <td data-label="Estado"><span class="badge badge--rescatado">Rescatado</span></td>
+              <td data-label="Encargado">Dr. Carlos Mera</td>
+              <td data-label="Ingreso">10 nov 2026</td>
             </tr>
             </tbody>
           </table>
@@ -128,63 +147,56 @@
       </div>
     </section>
 
-    <section class="bloque bloque--tenue" aria-labelledby="titulo-especie">
+    <section class="bloque" aria-labelledby="titulo-especie">
       <div class="contenedor">
         <h2 id="titulo-especie">Resumen por especie</h2>
-        <ul class="lista-resumen">
-          <li><strong>Perros:</strong> 3 casos</li>
-          <li><strong>Gatos:</strong> 3 casos</li>
-          <li><strong>Fauna silvestre:</strong> 2 casos</li>
+        <ul class="va-resumen">
+          <li><span>Perros</span> <strong>3 casos</strong></li>
+          <li><span>Gatos</span> <strong>3 casos</strong></li>
+          <li><span>Fauna silvestre</span> <strong>2 casos</strong></li>
         </ul>
       </div>
     </section>
 
-    <section class="bloque" aria-labelledby="titulo-estados">
+    <section class="bloque" aria-labelledby="titulo-guia">
       <div class="contenedor">
-        <h2 id="titulo-estados">Guía de estados</h2>
-        <div class="cuadricula cuadricula--4">
-          <article class="indicador">
-            <h3><span class="estado estado--reportado">Reportado</span></h3>
-            <p>El aviso fue recibido y espera asignación de un voluntario.</p>
-          </article>
-          <article class="indicador">
-            <h3><span class="estado estado--rescatado">Rescatado</span></h3>
-            <p>El animal ya fue recogido y se encuentra en el refugio.</p>
-          </article>
-          <article class="indicador">
-            <h3><span class="estado estado--tratamiento">En tratamiento</span></h3>
-            <p>Recibe atención veterinaria y seguimiento de su salud.</p>
-          </article>
-          <article class="indicador">
-            <h3><span class="estado estado--adopcion">Disponible para adopción</span></h3>
-            <p>Está sano y listo para encontrar un hogar.</p>
-          </article>
+        <h2 id="titulo-guia">Guía de estados</h2>
+        <div class="va-estados">
+          <article><span class="badge badge--rescatado">Rescatado</span><p>El animal ya fue recogido y está en el refugio.</p></article>
+          <article><span class="badge badge--tratamiento">En tratamiento</span><p>Recibe atención veterinaria.</p></article>
+          <article><span class="badge badge--adopcion">En adopción</span><p>Está sano y listo para encontrar familia.</p></article>
+          <article><span class="badge badge--adoptado">Adoptado</span><p>Ya vive con su nueva familia.</p></article>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="pie">
-    <div class="contenedor pie__interior">
-      <section aria-labelledby="pie-contacto">
-        <h2 id="pie-contacto">Contacto</h2>
-        <address>
-          Refugio Vida Animal<br>
-          Guayaquil, Ecuador<br>
-          <a href="mailto:contacto@vidaanimal.example">contacto@vidaanimal.example</a><br>
-          Teléfono: 04 000 0000
-        </address>
-      </section>
-      <nav aria-label="Menú del pie de página">
-        <h2>Navegación</h2>
-        <ul>
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="reportar.html">Reportar animal</a></li>
-          <li><a href="rescates.html">Rescates</a></li>
-        </ul>
-      </nav>
+    <div class="contenedor">
+      <div class="va-pie-grid">
+        <div>
+          <h2>Vida Animal</h2>
+          <address>
+            <p>Sistema de control de rescate y adopción animal.</p>
+            <p>Manta, Manabí · Ecuador</p>
+            <p><a href="mailto:contacto@vidaanimal.example">contacto@vidaanimal.example</a></p>
+          </address>
+        </div>
+        <nav aria-label="Enlaces del pie">
+          <h2>Navegación</h2>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="reportar.html">Reportar animal</a></li>
+            <li><a href="rescates.html">Rescates</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Horario</h2>
+          <p>Lunes a sábado<br>08:00 – 18:00</p>
+        </div>
+      </div>
+      <p class="va-copy">© 2026 Vida Animal. Desarrollo de Sistemas Informáticos, UTM.</p>
     </div>
-    <p class="derechos">&copy; 2026 Vida Animal. Prototipo académico &ndash; Universidad Técnica de Manabí.</p>
   </footer>
 </body>
 </html>
